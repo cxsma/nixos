@@ -1,0 +1,1 @@
+{ lib, nh, ... }: lib.getExe nh
