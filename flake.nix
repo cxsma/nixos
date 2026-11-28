@@ -37,5 +37,8 @@
       };
     };
   };
-  outputs = inputs: inputs.flakelight ./. { inherit inputs; };
+  outputs = inputs: inputs.flakelight ./. {
+    inherit inputs;
+    systems = [ "x86_64-linux" ];
+  };
 }
