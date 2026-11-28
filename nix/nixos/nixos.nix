@@ -1,0 +1,4 @@
+{ src, ... }:
+{
+  specialArgs = { inherit src; };
+}
