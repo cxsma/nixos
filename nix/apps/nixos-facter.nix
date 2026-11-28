@@ -1,0 +1,1 @@
+{ lib, nixos-facter, ... }: lib.getExe nixos-facter
