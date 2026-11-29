@@ -1,9 +1,8 @@
 { src, inputs, outputs, ... }:
 {
   specialArgs = { inherit src inputs outputs; };
-  modules = with outputs.nixosModules; [
+  modules = [
+    outputs.nixosModules.all
     inputs.home-manager.nixosModules.home-manager
-    disko
-    facter
   ];
 }
