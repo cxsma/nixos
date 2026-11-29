@@ -1,4 +1,4 @@
-{ src, inputs, outputs, ... }:
+{ lib, src, inputs, outputs, ... }:
 {
   specialArgs = { inherit src inputs outputs; };
   modules = [
