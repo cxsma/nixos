@@ -2,7 +2,7 @@
 {
   specialArgs = {
     inherit src inputs;
-    outputs = inherit (outputs) nixosModules homeModules;
+    outputs = { inherit (outputs) nixosModules homeModules; };
   };
   modules = [
     outputs.nixosModules.all
