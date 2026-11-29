@@ -1,9 +1,6 @@
 { src, inputs, outputs, ... }:
 {
-  specialArgs = {
-    inherit src inputs;
-    outputs = { inherit (outputs) nixosModules homeModules; };
-  };
+  specialArgs = { inherit src inputs outputs };
   modules = [
     outputs.nixosModules.all
     { home-manager.sharedModules = [ outputs.homeModules.all ]; }
