@@ -13,6 +13,9 @@
     optimise = {
       automatic = true;
     };
+    channel = {
+      enable = false;
+    };
     registry = {
       nixpkgs = {
         flake = inputs.nixpkgs;
