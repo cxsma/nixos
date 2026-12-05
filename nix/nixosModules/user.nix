@@ -1,4 +1,4 @@
-{ inputs, outputs, username, stateVersion, ... }:
+{ inputs, outputs, username, ... }:
 {
   imports = [ inputs.home-manager.nixosModules.home-manager ];
   users = {
