@@ -1,5 +1,6 @@
-{ username, stateVersion, ... }:
+{ inputs, outputs, username, stateVersion, ... }:
 {
+  imports = [ inputs.home-manager.nixosModules.home-manager ];
   users = {
     users = {
       ${username} = {
@@ -11,11 +12,7 @@
   home-manager = {
     users = {
       ${username} = {
-        home = {
-          username = username;
-          homeDirectory = "/home/${username}";
-          stateVersion = stateVersion;
-        };
+        imports = [ outputs.homeModules.all ];
       };
     };
   };
