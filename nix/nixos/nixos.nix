@@ -6,5 +6,5 @@ let
 in
 {
   specialArgs = { inherit src inputs outputs hostname username stateVersion; };
-  modules = [ outputs.nixosModules.all { home-manager.sharedModules = [ outputs.homeModules.all ]; } ];
+  modules = [ outputs.nixosModules.all ];
 }
