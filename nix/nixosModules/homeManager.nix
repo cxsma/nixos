@@ -8,7 +8,7 @@
     users = lib.pipe config.users.users [
       (lib.filterAttrs (_: user: user.isNormalUser))
       (lib.mapAttrs (name: _: {
-        imports = lib.optional (outputs.homeModules ? ${name}) outputs.homeModules.${name};
+        imports = lib.optional (outputs.homeModules ? ${name}) (outputs.homeModules.${name});
       }))
     ];
   };
