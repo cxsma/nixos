@@ -1,10 +1,11 @@
-{ lib, outputs, ... }:
+{ lib, outputs, osConfig, ... }:
 let
   modules = outputs.homeModules;
   inherit (__curPos) file;
   filename = builtins.baseNameOf file; 
   name = lib.removeSuffix ".nix" filename;
-  filtered = lib.removeAttrs modules [ name ];
+  excluded = [ name ] ++ builtins.attrNames osConfig.users.users;
+  filtered = lib.removeAttrs modules excluded;
   imports = lib.attrValues filtered;
 in
 { inherit imports; }
