@@ -13,8 +13,9 @@
     };
   };
   config = lib.mkIf (config.files.enable && builtins.pathExists config.files.source) {
-    home.file = lib.mapAttrs
-      (name: type: { source = config.files.source + /${name}; recursive = true; })
-      (builtins.readDir config.files.source);
+    home.file = lib.pipe config.files.source [
+      (builtins.readDir)
+      (lib.mapAttrs (name: type: { source = config.files.source + /${name}; recursive = true; })
+    ];
   };
 }
