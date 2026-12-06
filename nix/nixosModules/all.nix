@@ -1,10 +1,8 @@
 { lib, outputs, ... }:
 let
   modules = outputs.nixosModules;
-  inherit (__curPos) file;
-  filename = builtins.baseNameOf file; 
-  name = lib.removeSuffix ".nix" filename;
-  excluded = [ name ] ++ builtins.attrNames outputs.nixosConfigurations;
+  hosts = builtins.attrNames outputs.nixosConfigurations;
+  excluded = [ "all" "auto" ] ++ hosts;
   filtered = lib.removeAttrs modules excluded;
   imports = lib.attrValues filtered;
 in
