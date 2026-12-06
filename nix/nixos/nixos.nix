@@ -1,9 +1,5 @@
-{ src, inputs, outputs, ... }:
-let
-  hostname = "nixos";
-  username = "cxsma";
-in
+{ lib, src, inputs, outputs, ... }:
 {
-  specialArgs = { inherit src inputs outputs hostname username; };
-  modules = [ outputs.nixosModules.${hostname} or outputs.nixosModules.all ];
+  specialArgs = { inherit src inputs outputs; };
+  modules = lib.optional (outputs.nixosModules ? nixos) (outputs.nixosModules.nixos);
 }
