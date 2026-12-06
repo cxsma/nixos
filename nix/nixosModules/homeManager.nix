@@ -1,4 +1,4 @@
-{ lib, src, inputs, outputs, config, hostname, ... }:
+{ lib, src, inputs, outputs, config, ... }:
 {
   imports = [ inputs.home-manager.nixosModules.home-manager ];
   home-manager = {
@@ -8,7 +8,6 @@
     users = lib.pipe config.users.users [
       (lib.filterAttrs (_: user: user.isNormalUser))
       (lib.mapAttrs (username: _: {
-        _module.args = { inherit hostname username; };
         imports = lib.optional (outputs.homeModules ? ${username}) (outputs.homeModules.${username});
       }))
     ];
