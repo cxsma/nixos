@@ -5,5 +5,5 @@ let
 in
 {
   specialArgs = { inherit src inputs outputs hostname username; };
-  modules = [ outputs.nixosModules.all ];
+  modules = [ outputs.nixosModules.${hostname} or outputs.nixosModules.all ];
 }
