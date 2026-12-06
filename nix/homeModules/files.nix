@@ -15,7 +15,7 @@
   config = lib.mkIf (config.files.enable && builtins.pathExists config.files.source) {
     home.file = lib.pipe config.files.source [
       (builtins.readDir)
-      (lib.mapAttrs (name: type: { source = config.files.source + /${name}; recursive = true; })
+      (lib.mapAttrs (name: type: { source = config.files.source + /${name}; recursive = true; }))
     ];
   };
 }
