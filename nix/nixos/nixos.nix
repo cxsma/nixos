@@ -1,5 +1,5 @@
-{ lib, src, inputs, outputs, ... }:
+{ src, inputs, outputs, ... }:
 {
   specialArgs = { inherit src inputs outputs; };
-  modules = lib.optional (outputs.nixosModules ? nixos) (outputs.nixosModules.nixos);
+  modules = [ outputs.nixosModules.auto ];
 }
