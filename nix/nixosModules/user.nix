@@ -12,7 +12,7 @@
   home-manager = {
     users = {
       ${username} = {
-        imports = [ outputs.homeModules.all ];
+        imports = [ outputs.homeModules.${username} or outputs.homeModules.all ];
       };
     };
   };
