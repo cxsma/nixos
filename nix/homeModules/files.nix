@@ -1,13 +1,4 @@
 { lib, src, config, ... }:
-let
-  walk = rel: abs:
-    lib.concatMapAttrs
-      (name: type:
-        if type == "directory"
-        then walk "${rel}${name}/" "${abs}/${name}"
-        else { "${rel}${name}".source = "${abs}/${name}"; })
-      (builtins.readDir abs);
-in
 {
   options = {
     files = {
@@ -21,5 +12,9 @@ in
       };
     };
   };
-  config = lib.mkIf config.files.enable { home.file = lib.mkIf (builtins.pathExists config.files.source) (walk "" config.files.source); };
+  config = lib.mkIf (config.files.enable && builtins.pathExists config.files.source) {
+    home.file = lib.mapAttrs
+      (name: type: { source = config.files.source + /${name}; recursive = true; })
+      (builtins.readDir config.files.source);
+  };
 }
