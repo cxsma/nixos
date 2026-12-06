@@ -9,11 +9,4 @@
       };
     };
   };
-  home-manager = {
-    users = {
-      ${username} = {
-        imports = [ outputs.homeModules.${username} or outputs.homeModules.all ];
-      };
-    };
-  };
 }
