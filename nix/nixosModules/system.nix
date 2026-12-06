@@ -1,0 +1,6 @@
+{ stateVersion, ... }:
+{
+  system = {
+    stateVersion = stateVersion;
+  };
+}
