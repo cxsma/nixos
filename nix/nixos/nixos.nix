@@ -1,10 +1,9 @@
-{ lib, src, inputs, outputs, ... }:
+{ src, inputs, outputs, ... }:
 let
   hostname = "nixos";
   username = "cxsma";
-  stateVersion = lib.trivial.release;
 in
 {
-  specialArgs = { inherit src inputs outputs hostname username stateVersion; };
+  specialArgs = { inherit src inputs outputs hostname username; };
   modules = [ outputs.nixosModules.all ];
 }
