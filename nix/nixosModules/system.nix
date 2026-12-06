@@ -1,6 +1,6 @@
-{ stateVersion, ... }:
+{ lib, ... }:
 {
   system = {
-    stateVersion = stateVersion;
+    stateVersion = lib.trivial.release;
   };
 }
