@@ -1,8 +1,6 @@
-{ username, stateVersion, ... }:
+{ osConfig, ... }:
 {
   home = {
-    username = username;
-    homeDirectory = "/home/${username}";
-    stateVersion = stateVersion;
+    stateVersion = osConfig.system.stateVersion;
   };
 }
