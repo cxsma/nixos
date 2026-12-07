@@ -1,4 +1,4 @@
 { outputs, ... }:
 {
-  imports = [ outputs.homeModules.all ];
+  imports = [  ];
 }
