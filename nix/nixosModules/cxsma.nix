@@ -7,4 +7,11 @@
       };
     };
   };
+  home-manager = {
+    users = {
+      cxsma = {
+        imports = [ outputs.homeModules.cxsma ];
+      };
+    };
+  };
 }
