@@ -1,5 +1,6 @@
 { outputs, ... }:
 {
+  imports = [ outputs.nixosModules.homeManager ];
   users = {
     users = {
       cxsma = {
