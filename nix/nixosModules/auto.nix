@@ -1,3 +1,4 @@
+{ ... }:
 hostname:
 { lib, outputs, ... }:
 {
