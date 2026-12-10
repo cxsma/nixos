@@ -26,16 +26,6 @@
         };
       };
     };
-    flakelight = {
-      type = "github";
-      owner = "nix-community";
-      repo = "flakelight";
-      inputs = {
-        nixpkgs = {
-          follows = "nixpkgs";
-        };
-      };
-    };
   };
   outputs = inputs: {
     lib = import ./lib inputs.nixpkgs.lib;
