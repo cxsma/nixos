@@ -37,8 +37,7 @@
       };
     };
   };
-  outputs = inputs: inputs.flakelight ./. {
-    inherit inputs;
-    systems = [ "x86_64-linux" ];
+  outputs = inputs: {
+    lib = import ./lib inputs.nixpkgs.lib;
   };
 }
