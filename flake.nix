@@ -27,7 +27,8 @@
       };
     };
   };
-  outputs = inputs: {
-    lib = import ./lib inputs.nixpkgs.lib;
-  };
+  outputs = inputs: (inputs.nixpkgs.lib.evalModules {
+    specialArgs = { inherit inputs; };
+    modules = inputs.nixpkgs.lib.filesystem.listFilesRecursive ./outputs ++ [ { options.outputs = inputs.nixpkgs.lib.mkOption { type = inputs.nixpkgs.lib.types.lazyAttrsOf inputs.nixpkgs.lib.types.raw; }; } ];
+  }).config.outputs;
 }
