@@ -1,5 +1,5 @@
-{ inputs, lib, ... }: {
+{ inputs, lib, ... }@at: {
   outputs.lib.imports.call.paths = dir: args: dir
     |> inputs.self.lib.imports.paths
-    |> lib.map (path: import path (args // { inherit dir path; }));
+    |> lib.map (path: import path (at // { inherit dir path; } // args));
 }
