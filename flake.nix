@@ -28,7 +28,7 @@
     };
   };
   outputs = inputs: (inputs.nixpkgs.lib.evalModules {
-    specialArgs = { inherit inputs; };
+    specialArgs = { inherit inputs; src = ./.; };
     modules = inputs.nixpkgs.lib.filesystem.listFilesRecursive ./outputs ++ [ { options.outputs = inputs.nixpkgs.lib.mkOption { type = inputs.nixpkgs.lib.types.lazyAttrsOf inputs.nixpkgs.lib.types.anything; }; } ];
   }).config.outputs;
 }
