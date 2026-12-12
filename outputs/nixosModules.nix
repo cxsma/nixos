@@ -1,3 +1,3 @@
-{ inputs, ... }: {
-  outputs.nixosModules = inputs.self.lib.imports.attrs (inputs.self + /nixosModules);
+{ inputs, src, ... }: {
+  outputs.nixosModules = inputs.self.lib.imports.attrs (src + /nixosModules);
 }
