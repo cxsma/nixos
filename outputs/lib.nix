@@ -11,6 +11,11 @@
           |> lib.path.subpath.components
           |> lib.flip lib.setAttrByPath path)
         |> lib.foldl lib.recursiveUpdate {};
+      call = {
+        list = dir: args: dir
+          |> inputs.self.lib.imports.paths
+          |> lib.map (path: import path ({ inherit inputs lib src dir path; } // args));
+      };
     };
   };
 }
