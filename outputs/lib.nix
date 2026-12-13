@@ -13,8 +13,11 @@
         |> lib.foldl lib.recursiveUpdate {};
       call = {
         list = dir: args: dir
-          |> inputs.self.lib.imports.paths
+          |> inputs.self.lib.paths.list
           |> lib.map (path: import path ({ inherit inputs lib src dir path; } // args));
+        attrset = dir: args: dir
+          |> inputs.self.lib.paths.attrset
+          |> lib.mapAttrs (name: path: import path ({ inherit inputs lib src dir name path; } // args));
       };
     };
   };
