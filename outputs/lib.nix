@@ -4,7 +4,7 @@
     paths = {
       list = lib.filesystem.listFilesRecursive;
       attrset = dir: dir
-        |> inputs.self.lib.imports.paths
+        |> inputs.self.lib.paths.list
         |> lib.map (path: path
           |> lib.path.removePrefix dir
           |> lib.removeSuffix ".nix"
