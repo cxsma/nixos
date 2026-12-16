@@ -1,4 +1,4 @@
 { inputs, lib, src, ... }: {
-  options.outputs.nixosModules = lib.mkOption { type = lib.types.lazyAttrsOf lib.types.raw; };
+  options.outputs.nixosModules = lib.mkOption { type = lib.types.raw; };
   config.outputs.nixosModules = inputs.self.lib.paths.attrset (src + /nixosModules);
 }
