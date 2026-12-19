@@ -7,9 +7,8 @@
         |> lib.path.removePrefix dir
         |> lib.removeSuffix ".nix"
         |> lib.path.subpath.components
-        |> lib.flip lib.setAttrByPath path)
-      |> lib.foldl lib.recursiveUpdate {}
-      |> lib.mapAttrs (name: path: import path { inherit inputs lib src dir name path; }))
+        |> (components: lib.setAttrByPath components (import path { inherit inputs lib src dir path; name = lib.last components; })))
+      |> lib.foldl lib.recursiveUpdate {})
       (src + /nixosConfigurations);
   };
 }
