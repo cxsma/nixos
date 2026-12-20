@@ -1,5 +1,4 @@
-{ name, ... }:
-{
+{ name, ... }: {
   networking = {
     hostName = name;
   };
