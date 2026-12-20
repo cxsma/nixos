@@ -1,5 +1,4 @@
-{ lib, inputs, ... }:
-{
+{ lib, inputs, ... }: {
   imports = [ inputs.disko.nixosModules.disko ];
   disko = {
     devices = {
