@@ -1,5 +1,4 @@
-{ lib, src, config, ... }:
-{
+{ lib, src, config, ... }: {
   options = {
     files = {
       enable = lib.mkOption {
