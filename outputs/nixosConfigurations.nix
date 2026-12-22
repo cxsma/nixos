@@ -9,7 +9,7 @@
         |> lib.path.subpath.components
         |> lib.flip lib.setAttrByPath path)
       |> lib.foldl lib.recursiveUpdate {}
-      |> lib.mapAttrsRecursive (components: path: (import path defaultArgs) |> (
+      |> lib.mapAttrsRecursive (components: path: (let f = import path; in if lib.isFunction f then f defaultArgs else f) |> (
         { specialArgs ? {}
         , modules ? []
         , nixosModules ? []
