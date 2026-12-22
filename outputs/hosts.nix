@@ -1,14 +1,13 @@
 { lib, src, ... }: {
   options.outputs.hosts = lib.mkOption {
     type = let deep = lib.types.either (lib.types.lazyAttrsOf deep) lib.types.raw; in deep;
-    default = (dir: dir
+    default = let dir = src + /hosts; in dir
       |> lib.filesystem.listFilesRecursive
       |> lib.map (path: path
         |> lib.path.removePrefix dir
         |> lib.removeSuffix ".nix"
         |> lib.path.subpath.components
         |> lib.flip lib.setAttrByPath path)
-      |> lib.foldl lib.recursiveUpdate {})
-      (src + /hosts);
+      |> lib.foldl lib.recursiveUpdate {};
   };
 }
