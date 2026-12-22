@@ -1,6 +1,6 @@
 { lib, src, ... }: {
   options.outputs.homeModules = lib.mkOption {
-    type = let deep = lib.types.either (lib.types.lazyAttrsOf deep) lib.types.raw in deep;
+    type = let deep = lib.types.either (lib.types.lazyAttrsOf deep) lib.types.raw; in deep;
     default = let dir = src + /homeModules; in dir
       |> lib.filesystem.listFilesRecursive
       |> lib.map (path: path
