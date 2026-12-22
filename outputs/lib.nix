@@ -1,6 +1,6 @@
 { inputs, lib, src, ... }: {
   options.outputs.lib = lib.mkOption {
-    type = let deep = lib.types.either (lib.types.lazyAttrsOf deep) lib.types.raw in deep;
+    type = let deep = lib.types.either (lib.types.lazyAttrsOf deep) lib.types.raw; in deep;
     default = (dir: args: dir
       |> lib.filesystem.listFilesRecursive
       |> lib.map (path: path
