@@ -1,1 +1,0 @@
-{ lib, disko, ... }: lib.getExe' disko "disko-install"
