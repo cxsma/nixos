@@ -2,7 +2,7 @@
   options.outputs.apps = lib.mkOption {
     type = let deep = lib.types.either (lib.types.lazyAttrsOf deep) lib.types.raw; in deep;
     default = let dir = src + /apps; in
-      inputs.self.systems |> lib.flip lib.genAttrs (system: dir
+      lib.genAttrs inputs.self.systems (system: dir
           |> lib.filesystem.listFilesRecursive
           |> lib.map (path: path
             |> lib.path.removePrefix dir
