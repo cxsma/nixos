@@ -2,11 +2,10 @@
   options.outputs.systems = lib.mkOption {
     type = lib.types.listOf (lib.types.enum lib.systems.flakeExposed);
     apply = lib.unique;
-    default = (dir: dir
+    default = let dir = src + /systems; in dir
       |> lib.filesystem.listFilesRecursive
       |> lib.concatMap (path: path
         |> import
-        |> lib.toList))
-      (src + /systems);
+        |> lib.toList);
   };
 }
