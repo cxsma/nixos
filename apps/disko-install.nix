@@ -1,0 +1,1 @@
+{ lib, pkgs, ... }: lib.getExe' pkgs.disko "disko-install"
