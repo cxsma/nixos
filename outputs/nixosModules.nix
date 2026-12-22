@@ -1,14 +1,13 @@
 { lib, src, ... }: {
   options.outputs.nixosModules = lib.mkOption {
     type = let deep = lib.types.either (lib.types.lazyAttrsOf deep) lib.types.raw; in deep;
-    default = (dir: dir
+    default = let dir = src + /nixosModules; in dir
       |> lib.filesystem.listFilesRecursive
       |> lib.map (path: path
         |> lib.path.removePrefix dir
         |> lib.removeSuffix ".nix"
         |> lib.path.subpath.components
         |> lib.flip lib.setAttrByPath path)
-      |> lib.foldl lib.recursiveUpdate {})
-      (src + /nixosModules);
+      |> lib.foldl lib.recursiveUpdate {};
   };
 }
