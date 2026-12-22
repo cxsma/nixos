@@ -18,7 +18,11 @@
         , homes ? {}
         , homeModules ? {}
         }: lib.nixosSystem {
-          specialArgs = defaultArgs // lib.optionalAttrs (lib.isAttrs hosts) { name = hosts |> lib.attrNames |> lib.head; } // specialArgs;
+          specialArgs = defaultArgs
+            // lib.optionalAttrs (lib.isAttrs hosts) { host = hosts |> lib.attrNames |> lib.head; }
+            // { users = lib.attrNames users; }
+            // { homes = lib.attrNames homes; }
+            // specialArgs;
           modules = modules
             ++ (nixosModules |> lib.toList)
             ++ ((if lib.isAttrs hosts then hosts |> lib.attrValues |> lib.head else hosts) |> lib.toList)
