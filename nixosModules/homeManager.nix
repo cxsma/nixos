@@ -1,8 +1,8 @@
-{ lib, src, inputs, ... }: {
+{ inputs, lib, src, ... }: {
   imports = [ inputs.home-manager.nixosModules.home-manager ];
   home-manager = {
-    extraSpecialArgs = { inherit src inputs; };
+    extraSpecialArgs = { inherit inputs lib src; };
     useGlobalPkgs = true;
-    useUserPackages = false;
+    useUserPackages = true;
   };
 }
