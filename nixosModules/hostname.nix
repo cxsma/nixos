@@ -1,5 +1,5 @@
-{ host, ... }: {
+{ lib, host, ... }: {
   networking = {
-    hostName = host;
+    hostName = lib.mkDefault host;
   };
 }
