@@ -1,11 +1,11 @@
-{ lib, inputs, ... }: {
+{ inputs, lib, device ? "/dev/null", ... }: {
   imports = [ inputs.disko.nixosModules.disko ];
   disko = {
     devices = {
       disk = {
         main = {
           type = "disk";
-          device = lib.mkDefault "/dev/disk/null";
+          device = lib.mkDefault device;
           content = {
             type = "gpt";
             partitions = {
