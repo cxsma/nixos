@@ -1,5 +1,5 @@
 { lib, ... }: {
   system = {
-    stateVersion = lib.trivial.release;
+    stateVersion = lib.mkDefault lib.trivial.release;
   };
 }
