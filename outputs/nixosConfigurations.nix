@@ -11,9 +11,10 @@
         , users ? {}
         , homes ? {}
         , homeModules ? {}
-        }: (if lib.isAttrs hosts then hosts else { ${path |> builtins.baseNameOf |> lib.removeSuffix ".nix"} = hosts; }) |> lib.mapAttrs (host: hosts: lib.nixosSystem {
+        }: let hostsAttrs = if lib.isAttrs hosts then hosts else { ${path |> builtins.baseNameOf |> lib.removeSuffix ".nix"} = hosts; }; in hostsAttrs |> lib.mapAttrs (host: hosts: lib.nixosSystem {
           specialArgs = defaultArgs
             // { inherit host; }
+            // { hosts = lib.attrNames hostsAttrs; }
             // { users = lib.attrNames users; }
             // { homes = lib.attrNames homes; }
             // specialArgs;
