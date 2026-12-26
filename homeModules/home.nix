@@ -1,5 +1,5 @@
-{ osConfig, ... }: {
+{ lib, osConfig, ... }: {
   home = {
-    stateVersion = osConfig.system.stateVersion;
+    stateVersion = lib.mkDefault osConfig.system.stateVersion;
   };
 }
