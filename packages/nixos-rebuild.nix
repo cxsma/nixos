@@ -1,0 +1,1 @@
+{ nixos-rebuild, ... }: nixos-rebuild
