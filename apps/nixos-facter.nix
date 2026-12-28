@@ -1,1 +1,0 @@
-{ lib, pkgs, ... }: lib.getExe pkgs.nixos-facter
