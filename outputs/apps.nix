@@ -11,7 +11,8 @@
           |> lib.flip lib.setAttrByPath path)
         |> lib.foldl lib.recursiveUpdate {}
         |> lib.mapAttrsRecursive (components: path: (inputs.nixpkgs.legacyPackages.${system}.callPackage path { inherit inputs lib src system; })
-          |> (drv: { type = "app"; program = drv; }))
+          |> lib.getExe
+          |> (program: { type = "app"; inherit program; }))
       );
   };
 }
