@@ -1,0 +1,1 @@
+{ nixos-facter, ... }: nixos-facter
