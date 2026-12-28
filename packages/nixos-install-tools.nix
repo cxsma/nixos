@@ -1,0 +1,1 @@
+{ nixos-install-tools, ... }: nixos-install-tools
