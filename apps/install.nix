@@ -1,28 +1,32 @@
-pkgs: pkgs.writeShellApplication {
-  name = "install";
-  runtimeInputs = with pkgs; [
-    nix
-    shadow
-    coreutils
-    util-linux
-    nixos-install-tools
-    git
-    disko
-    nixos-facter
-  ];
-  text = ''
-    host="$1"
-    disk="$2"
-    root="$(git rev-parse --show-toplevel)"
-    trap "umount -R /mnt || true" EXIT
-    mkdir -p "optional"
-    touch "optional/$host.nix"
-    git add -N "optional/$host.nix"
-    mkdir -p "facter"
-    nixos-facter -o "facter/$host.json"
-    git add -N "facter/$host.json"
-    disko-install --flake "$root#$host" --disk main "$disk" --extra-files "$root" "/etc/nixos"
-    disko --flake "$root#$host" --mode mount
-    nixos-enter --root "/mnt" -c "passwd root"
-  '';
-}
+{ lib, ... }@pkgs: (name: deps: text: pkgs.writers.writeNuBin name { makeWrapperArgs = [ "--prefix" "PATH" ":" (lib.makeBinPath deps) ]; } text)
+"install"
+(with pkgs; [
+  nix
+  shadow
+  coreutils
+  util-linux
+  nixos-install-tools
+  git
+  disko
+  nixos-facter
+])
+''
+  def main [ host disk ] {
+    let optional = $"optional/($host).nix"
+    mkdir optional
+    touch $optional
+    git add -N $optional
+    let facter = $"facter/($host).json"
+    mkdir facter
+    nixos-facter -o $facter
+    git add -N $facter
+    let root = (git rev-parse --show-toplevel)
+    disko-install --flake ($root)#($host) --disk main $disk --extra-files $root /etc/nixos
+    try {
+      disko --flake ($root)#($host) --mode mount
+      nixos-enter
+    } finally {
+      try { umount -R /mnt }
+    }
+  }
+''
