@@ -12,18 +12,21 @@
 ])
 ''
   def main [ host disk ] {
-    let optional = $"optional/($host).nix"
-    mkdir optional
+    let rootdir = (git rev-parse --show-toplevel)
+    let flake = $"($rootdir)#($host)"
+    let optionaldir = $"($rootdir)/optional"
+    let optional = $"($optionaldir)/($host).nix"
+    let facterdir = $"($rootdir)/facter"
+    let facter = $"($facterdir)/($host).json"
+    mkdir $optionaldir
     touch $optional
     git add -N $optional
-    let facter = $"facter/($host).json"
-    mkdir facter
+    mkdir $facterdir
     nixos-facter -o $facter
     git add -N $facter
-    let root = (git rev-parse --show-toplevel)
-    disko-install --flake ($root)#($host) --disk main $disk --extra-files $root /etc/nixos
+    disko-install --flake $flake --disk main $disk --extra-files $rootdir /etc/nixos
     try {
-      disko --flake ($root)#($host) --mode mount
+      disko --flake $flake --mode mount
       nixos-enter
     } finally {
       try { umount -R /mnt }
