@@ -1,0 +1,7 @@
+{
+  programs = {
+    umbriel = {
+      enable = true;
+    };
+  };
+}
