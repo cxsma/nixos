@@ -25,11 +25,8 @@
     nixos-facter -o $facter
     git add -N $facter
     disko-install --flake $flake --disk main $disk --extra-files $rootdir /etc/nixos
-    try {
-      disko --flake $flake --mode mount
-      nixos-enter
-    } finally {
-      try { umount -R /mnt }
-    }
+    disko --flake $flake --mode mount
+    nixos-enter
+    umount -R /mnt
   }
 ''
